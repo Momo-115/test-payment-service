@@ -1,0 +1,39 @@
+{
+  "description": "Sample payment intent showing payments-service domain model",
+  "notes": "Compare naming conventions with contracts/Invoice and billing-service/BillingRecord",
+  "paymentIntent": {
+    "id": "pi_01HQXK9V8B3M2N4P5R6S7T8UAA",
+    "invoiceReference": "inv_01HQXK9V8B3M2N4P5R6S7T8U9W",
+    "customerRef": "cus_01HQXK9V8B3M2N4P5R6S7T8U9X",
+    "segment": "BUSINESS",
+    "amountMinorUnits": 3482,
+    "currencyIso": "USD",
+    "stateCode": "AWAITING_FUNDS",
+    "orderState": "AWAITING_PROCESSING",
+    "paymentMethodType": "card",
+    "createdTs": "2024-01-01T00:00:00Z",
+    "updatedTs": "2024-01-01T00:00:00Z",
+    "idempotencyKey": "inv_inv_01HQXK9V8B3M2N4P5R6S7T8U9W_1704067200000",
+    "metadata": {
+      "source": "subscription_renewal",
+      "campaign": "q1_growth"
+    }
+  },
+  "vocabularyMapping": {
+    "segment": {
+      "paymentsValue": "BUSINESS",
+      "contractsEquivalent": "CustomerTier.PROFESSIONAL",
+      "billingEquivalent": "AccountTier.PRO"
+    },
+    "stateCode": {
+      "paymentsValue": "AWAITING_FUNDS",
+      "contractsEquivalent": "InvoiceStatus.PENDING",
+      "billingEquivalent": "BillingStatus.AWAITING_PAYMENT"
+    },
+    "orderState": {
+      "paymentsValue": "AWAITING_PROCESSING",
+      "canonicalEquivalent": "OrderStatus.PENDING (from @acme/shared-domain)",
+      "note": "Local OrderState has drifted - PENDING was renamed to AWAITING_PROCESSING"
+    }
+  }
+}
